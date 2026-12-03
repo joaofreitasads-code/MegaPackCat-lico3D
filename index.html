@@ -16,14 +16,14 @@
 </head>
 <body>
 
-<div class="xmas"><span>🎄 DESCONTO DE NATAL · <b>40% OFF</b> EM TODA A PÁGINA 🎁</span></div>
+<div class="xmas"><span>🎄 NATAL E ANO NOVO · <b>40% OFF</b> EM TODA A PÁGINA 🎁</span></div>
 
 <header class="hero"><div class="w">
   <span class="tag">Mega Pack Católico · Edição 2026</span>
   <h1 class="serif">Arquivos STL de arte sacra prontos para você <i>imprimir hoje</i> e vender amanhã</h1>
   <p class="lead">Imagens de santos, Nossa Senhora, crucifixos, presépios e muito mais — testados e organizados para você levar a fé mais longe com a sua impressora 3D.</p>
   <div class="phone" id="vsl">
-    <video id="vslv" poster="video/video-vendas-capa.jpg" playsinline webkit-playsinline preload="none"><source src="video/video-vendas.mp4" type="video/mp4"></video>
+    <video id="vslv" poster="video/video-vendas-capa.jpg" playsinline webkit-playsinline preload="metadata"><source src="video/video-vendas.mp4" type="video/mp4"></video>
     <button class="play" id="vslp" aria-label="Assistir com som"><b class="yt"><svg viewBox="0 0 68 48" width="78" height="55"><path d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.6C4 2.4 2.3 4.8 1.5 7.7.1 13 0 24 0 24s.1 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.6c2.9-.8 4.6-3.2 5.4-6.2C67.9 35 68 24 68 24s-.1-11-1.5-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></b><span>🔊 Clique para assistir com som</span></button>
   </div>
   <div class="checks"><span>Acesso imediato</span><span>Acesso vitalício</span><span>Uso comercial liberado</span><span>Garantia de 7 dias</span></div>
@@ -107,8 +107,8 @@
       <img class="offimg" src="images/oferta-mega-pack.webp" alt="Mega Pack Católico 3D com área de membros, imagens sacras e bônus" width="900" height="603" decoding="async" loading="lazy">
       <h3>MEGA PACK + BÔNUS</h3>
       <ul><li><span><b>+500 arquivos católicos</b> em STL e 3MF</span></li><li>Acesso a uma plataforma exclusiva com todos os modelos organizados</li><li>Uso comercial liberado</li><li>Calculadora 3D e guias práticos</li><li class="bh">5 bônus inclusos:</li><li class="gift">Bônus 1: Guia de Produtos Católicos que Mais Vendem</li><li class="gift">Bônus 2: Tabela de Preços para Produtos 3D Católicos</li><li class="gift">Bônus 3: Guia de Configuração para Impressão Perfeita</li><li class="gift">Bônus 4: Guia de Acabamento e Pintura</li><li class="gift">Bônus 5: Pack de Luminárias 3D</li><li class="gift">Extra de Natal: Biblioteca Natalina 3D</li><li>Acesso vitalício e imediato</li></ul>
-      <div class="off">🎄 40% OFF DE NATAL</div><div class="old">Valor total: R$ 97,00</div>
-      <div class="pr"><small>R$</small>47,90</div><div class="one">hoje, pagamento único</div>
+      <div class="off">🎄 40% OFF NATAL E ANO NOVO</div><div class="old">Valor total: R$ 97,00</div>
+      <div class="pr"><small>R$</small>39,90</div><div class="one">hoje, pagamento único</div>
       <a class="btn" data-co="completo" href="#">Quero o plano completo</a>
       <div class="seals"><span>🛡 7 dias de garantia</span><span>🔒 Compra segura</span><span>⚡ Imediato</span></div>
     </div>
@@ -147,7 +147,7 @@
   <span class="tag">Espere!</span>
   <h3 id="moT" style="margin-top:14px">Leve o plano completo com desconto</h3>
   <p>Todos os 5 bônus, a Biblioteca Natalina 3D, acesso vitalício e envio imediato.</p>
-  <div class="old" style="color:#857e71;text-decoration:line-through;margin-top:10px">De R$ 47,90</div>
+  <div class="old" style="color:#857e71;text-decoration:line-through;margin-top:10px">De R$ 39,90</div>
   <div class="pr">Por R$ 21,90</div>
   <a class="btn" data-co="upgrade21" href="#">Quero o completo por R$ 21,90</a>
   <a class="skip" data-co="basico" href="#">Não, quero só o básico por R$ 10,90</a>
@@ -186,19 +186,14 @@ window.addEventListener('scroll', function(){
   bar.classList.toggle('on', scrollY > 600 && !nearPlans);
 }, { passive: true });
 
-/* Depois que a página termina de carregar, já deixa os vídeos prontos para começar na hora */
-window.addEventListener('load', function(){
-  setTimeout(function(){
-    try { if (v.paused && v.readyState === 0) { v.preload = 'auto'; v.load(); } } catch(e){}
-    try { var a = document.getElementById('areav'); if (a.paused && a.readyState === 0) { a.preload = 'auto'; a.load(); } } catch(e){}
-  }, 800);
-});
 /* Vídeo da área de membros: começa sozinho (sem som) quando aparece na tela */
 var av = document.getElementById('areav'), ab = document.getElementById('aplay');
 function startArea(){ var pr = av.play(); if (pr && pr.catch) pr.catch(function(){ ab.classList.add('on'); }); }
 ab.addEventListener('click', function(){ ab.classList.remove('on'); av.muted = true; av.play(); });
 if ('IntersectionObserver' in window) {
-  var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) startArea(); else if (!av.paused) av.pause(); }); }, { rootMargin: '1200px 0px' });
+  var near = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { av.preload = 'auto'; near.disconnect(); } }, { rootMargin: '300px 0px' });
+  near.observe(av);
+  var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) startArea(); else if (!av.paused) av.pause(); }); }, { rootMargin: '120px 0px' });
   vio.observe(av);
 } else { av.preload = 'auto'; startArea(); }
 </script>
